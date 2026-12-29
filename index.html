@@ -505,7 +505,7 @@ h3 { font-size: 18px; }
     </nav>
     <div class="topbar__right">
       <a class="topbar__phone" href="tel:+79046468800">+7 (904) 646-88-00</a>
-      <a class="btn btn--small" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться</a>
+      <a class="btn btn--small js-open-booking" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться</a>
     </div>
   </header>
 
@@ -525,7 +525,7 @@ h3 { font-size: 18px; }
           <div class="stat"><b>10:00–22:00</b><span>ежедневно</span></div>
         </div>
         <div class="hero__cta">
-          <a class="btn" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться онлайн</a>
+          <a class="btn js-open-booking" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться онлайн</a>
           <a class="btn btn--ghost" href="#services">Услуги и цены</a>
         </div>
       </div>
@@ -551,7 +551,7 @@ h3 { font-size: 18px; }
         <li><span class="price__name">Удаление волос из носа</span><span class="price__time">5 мин</span><b>100 ₽</b></li>
       </ul>
       <p class="note">Выбрать мастера и время можно при онлайн-записи.</p>
-      <a class="btn" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться</a>
+      <a class="btn js-open-booking" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться</a>
     </section>
 
     <!-- МАСТЕРА -->
@@ -621,7 +621,7 @@ h3 { font-size: 18px; }
           <p><b>Часы работы:</b> ежедневно 10:00 — 22:00</p>
           <p><b>Телефон:</b> <a href="tel:+79046468800">+7 (904) 646-88-00</a></p>
           <p><b>ВКонтакте:</b> <a href="https://vk.com/barberstatusspb" target="_blank" rel="noopener noreferrer">vk.com/barberstatusspb</a></p>
-          <a class="btn" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться онлайн</a>
+          <a class="btn js-open-booking" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться онлайн</a>
         </div>
         <div class="place__map-wrap">
           <div class="map-card">
@@ -852,6 +852,15 @@ h3 { font-size: 18px; }
           }
         });
       })(cards[c]);
+    }
+
+    // Все кнопки «Записаться» открывают окно онлайн-записи
+    var bookBtns = document.querySelectorAll('.js-open-booking');
+    for (var bb = 0; bb < bookBtns.length; bb++) {
+      bookBtns[bb].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        openModal(currentId || (masters[0] && masters[0].id));
+      });
     }
 
     var closers = modal.querySelectorAll('[data-close-modal]');
