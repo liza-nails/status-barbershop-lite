@@ -160,6 +160,24 @@ h3 { font-size: 18px; }
 .stat span { font-size: 12px; color: var(--muted); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
+.hero__vk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 7px 14px 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero__vk:hover { border-color: var(--amber); color: var(--cream); }
+.hero__vk-icon { width: 20px; height: 20px; flex: 0 0 auto; color: var(--amber); }
+.hero__vk-arrow { color: var(--amber); font-size: 13px; }
+
 .hero__photo {
   position: relative;
   width: 100%;
@@ -559,6 +577,11 @@ h3 { font-size: 18px; }
           <a class="btn js-open-booking" href="https://dikidi.net/530517?p=0.pi" target="_blank" rel="noopener noreferrer">Записаться онлайн</a>
           <a class="btn btn--ghost" href="#services">Услуги и цены</a>
         </div>
+        <a class="hero__vk" href="https://vk.com/barberstatusspb" target="_blank" rel="noopener noreferrer">
+          <svg class="hero__vk-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.49c-.56 0-.73-.45-1.74-1.48-.88-.85-1.27-.97-1.49-.97-.31 0-.4.09-.4.51v1.35c0 .36-.12.58-1.08.58-1.59 0-3.36-.96-4.6-2.76-1.87-2.62-2.38-4.59-2.38-4.99 0-.22.09-.42.51-.42h1.49c.38 0 .52.17.67.58.73 2.12 1.95 3.98 2.45 3.98.19 0 .27-.09.27-.56v-2.22c-.06-1-.59-1.08-.59-1.44 0-.17.14-.34.36-.34h2.34c.32 0 .43.17.43.54v2.99c0 .31.14.42.23.42.19 0 .35-.11.7-.47 1.09-1.21 1.86-3.08 1.86-3.08.1-.22.27-.42.65-.42h1.49c.45 0 .55.22.45.54-.2.98-2.18 3.73-2.18 3.73-.17.27-.24.4 0 .71.17.23.73.71 1.1 1.15.69.78 1.22 1.44 1.36 1.9.14.46-.09.69-.55.69z"/></svg>
+          <span>Мы во ВКонтакте</span>
+          <span class="hero__vk-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
       <div class="hero__photo">
         <div class="hero__photo-frame">
