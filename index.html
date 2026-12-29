@@ -946,6 +946,49 @@ h3 { font-size: 18px; }
 
     function digits(s) { return (s || '').replace(/\D/g, ''); }
 
+    // Телефон в формате +7 (XXX) XXX-XX-XX
+    function subDigits(s) {
+      var d = digits(s);
+      if (d.charAt(0) === '7') d = d.slice(1);
+      if (d.length > 10 && (d.charAt(0) === '7' || d.charAt(0) === '8')) d = d.slice(1);
+      return d.slice(0, 10);
+    }
+    function formatSub(d) {
+      if (!d) return '';
+      var r = '+7 (' + d.slice(0, 3);
+      if (d.length >= 3) r += ')';
+      if (d.length > 3) r += ' ' + d.slice(3, 6);
+      if (d.length >= 6) r += '-';
+      if (d.length > 6) r += d.slice(6, 8);
+      if (d.length >= 8) r += '-';
+      if (d.length > 8) r += d.slice(8, 10);
+      return r;
+    }
+    var phoneInput = document.getElementById('bkPhone');
+    var phoneLast = '';
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        var raw = this.value;
+        var sub = subDigits(raw);
+        var out;
+        if (raw.length < phoneLast.length && sub && sub === subDigits(phoneLast)) {
+          // Стёрли только разделитель — убираем последнюю цифру
+          out = formatSub(sub.slice(0, sub.length - 1));
+        } else {
+          out = formatSub(sub);
+        }
+        this.value = out;
+        phoneLast = out;
+        if (this.setSelectionRange) { try { this.setSelectionRange(out.length, out.length); } catch (e) {} }
+      });
+      phoneInput.addEventListener('focus', function () {
+        if (!subDigits(this.value)) { this.value = '+7 '; phoneLast = '+7 '; }
+      });
+      phoneInput.addEventListener('blur', function () {
+        if (!subDigits(this.value)) { this.value = ''; phoneLast = ''; }
+      });
+    }
+
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var svc = form.querySelector('input[name="bkService"]:checked');
@@ -958,7 +1001,7 @@ h3 { font-size: 18px; }
       if (!svc) err = 'Выберите услугу.';
       else if (!tm) err = 'Выберите удобное время.';
       else if (client.length < 2) err = 'Укажите ваше имя.';
-      else if (digits(phone).length < 10) err = 'Укажите телефон — не менее 10 цифр.';
+      else if (subDigits(phone).length < 10) err = 'Укажите телефон — не менее 10 цифр.';
       if (err) {
         if (errEl) {
           errEl.textContent = err;
